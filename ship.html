@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ship — augustmoon</title>
+<meta name="description" content="ship — a minimal terminal agent in a single C file.">
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<div id="header">
+	<a id="headerLink" href="./">augustmoon</a>
+	<span id="headerSubtitle">small software, plainly written</span>
+</div>
+<hr class="hidden">
+<div id="menu">
+	<a href="./">home</a>
+	<a href="ship.html"><b>ship</b></a>
+	<a href="machin.html">machin</a>
+	<span class="right">
+		<a href="https://github.com/augustmoon">github</a>
+	</span>
+</div>
+<hr class="hidden">
+<div id="content">
+<div id="nav">
+	<ul>
+	<li><a href="index.html#about">about</a></li>
+	<li><a href="ship.html">projects/</a>
+	<ul>
+		<li><a href="ship.html"><b>ship/</b></a></li>
+		<li><a href="machin.html">machin/</a></li>
+	</ul>
+	</li>
+	<li><a href="https://github.com/augustmoon">github/</a></li>
+	</ul>
+</div>
+<hr class="hidden">
+<div id="main">
+
+<h1>ship</h1>
+<p>A minimal terminal agent. One C file. No framework.</p>
+<p>Needs a tty. It reads <code>AGENTS.md</code> (else <code>CLAUDE.md</code>) in
+the working directory for its instructions, and keeps the system prompt to
+that plus the directory, the date-time, and the tool names.</p>
+
+<h2>Build</h2>
+<pre>make</pre>
+<p>Needs a C11 compiler and OpenSSL. HTTP and SSE are in <code>ship.c</code>.
+There is nothing else to install.</p>
+
+<h2>Run</h2>
+<pre>./ship
+./ship --model groq/openai/gpt-oss-120b
+./ship --model gpt-6-luna
+./ship --list-models</pre>
+
+<h2>Providers</h2>
+<p>Configured through the environment:</p>
+<pre>OPENAI_API_KEY      openai
+ANTHROPIC_API_KEY   anthropic (or a Claude Code login on disk)
+GEMINI_API_KEY      google
+GROQ_API_KEY        groq
+CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID   cloudflare workers ai
+GH_TOKEN (or GITHUB_TOKEN / COPILOT_GITHUB_TOKEN)   github copilot
+SHIP_OPENAI_COMPATIBLE_BASE_URL, SHIP_OPENAI_COMPATIBLE_API_KEY,
+SHIP_OPENAI_COMPATIBLE_MODEL   any openai-compatible endpoint</pre>
+<p>Codex models use the token in <code>~/.codex/auth.json</code>;
+Anthropic also reads <code>~/.claude/.credentials.json</code>. Nothing else
+is stored. There is no provider selection and no sign-in menu: pick a model
+with <code>/model</code> or <code>Ctrl+/</code> — one selector lists the models of
+every configured provider, fetched live from their <code>/models</code> endpoints.
+The choice is saved to <code>~/.ship/model</code>.</p>
+
+<h2>Keys</h2>
+<pre>Enter        send
+Ctrl+J       newline
+Ctrl+C       stop the current message / clear the editor;
+             press it twice to exit
+Ctrl+X, T    toggle thinking blocks
+/model       pick a model (live list, arrows + enter)
+Ctrl+/       pick a model with search focused
+PgUp/PgDn    scroll; End follows the tail again</pre>
+
+<h2>Tools</h2>
+<p><code>read write edit glob grep list bash process web_search web_fetch
+todo ask_user</code> — all relative to where ship was started.</p>
+
+<p>Code: <a href="https://github.com/augustmoon/ship">github.com/augustmoon/ship</a></p>
+
+</div>
+</div>
+</body>
+</html>

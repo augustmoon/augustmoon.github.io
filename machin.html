@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>machin — augustmoon</title>
+<meta name="description" content="machin — pi to millions of decimal digits, fast. Chudnovsky with binary splitting in Rust.">
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<div id="header">
+	<a id="headerLink" href="./">augustmoon</a>
+	<span id="headerSubtitle">small software, plainly written</span>
+</div>
+<hr class="hidden">
+<div id="menu">
+	<a href="./">home</a>
+	<a href="ship.html">ship</a>
+	<a href="machin.html"><b>machin</b></a>
+	<span class="right">
+		<a href="https://github.com/augustmoon">github</a>
+	</span>
+</div>
+<hr class="hidden">
+<div id="content">
+<div id="nav">
+	<ul>
+	<li><a href="index.html#about">about</a></li>
+	<li><a href="ship.html">projects/</a>
+	<ul>
+		<li><a href="ship.html">ship/</a></li>
+		<li><a href="machin.html"><b>machin/</b></a></li>
+	</ul>
+	</li>
+	<li><a href="https://github.com/augustmoon">github/</a></li>
+	</ul>
+</div>
+<hr class="hidden">
+<div id="main">
+
+<h1>machin</h1>
+<p>Pi to millions of digits, fast. Chudnovsky with binary splitting on a
+swappable bigint backend. The algorithm, the abstraction, the CLI, the
+benchmarks, and a wasm demo — small enough to read in an afternoon.</p>
+
+<h2>Build</h2>
+<pre>cargo build --release                             # baseline, pure Rust
+cargo build --release --features rug              # GMP, needs a C toolchain
+cargo build --release --features malachite        # pure Rust, fastest
+cargo build --release --features rug,malachite    # all backends</pre>
+<p><code>rug</code> needs system GMP headers or <code>m4</code> + <code>gcc</code>
+(bundled GMP). Without either, use malachite. It needs no C at all.</p>
+<pre>./wasm/build.sh    # then serve wasm/dist/</pre>
+
+<h2>Run</h2>
+<pre>cargo run --release --features rug -- 1000000</pre>
+<p>Prints <code>3.&lt;digits&gt; time_ms=&lt;elapsed&gt;</code>. 1M digits take about
+0.4–0.5 s single-threaded (malachite on the author's i3-10100). Numbers and
+methodology: <a href="https://github.com/augustmoon/machin/blob/main/bench/README.md">bench/README.md</a> in the repo.</p>
+
+<h2>Backends</h2>
+<p>One choice: which bigint library is compiled in.</p>
+<ul>
+<li><code>num-bigint</code> — default. Pure Rust, no FFT, slow at very
+large counts. MIT/Apache-2.0.</li>
+<li><code>rug</code> — GMP. Fast. LGPL-3.0.</li>
+<li><code>malachite</code> — pure Rust with fast multiplication. Fastest
+measured; the wasm candidate. LGPL-3.0.</li>
+</ul>
+<p>Details and licence notes:
+<a href="https://github.com/augustmoon/machin/blob/main/src/backend/README.md">src/backend/README.md</a>.</p>
+
+<h2>Code map</h2>
+<p>Documentation lives next to the code it describes.</p>
+<pre>src/            library and binary entry points, feature flags
+src/backend/    the BigIntBackend trait and its adapters
+src/chudnovsky/ the algorithm: binary splitting, checkpointing, AGM check
+src/cli/        flags, output modes, verify mode, exit codes
+bench/          benchmark harness and results
+fixtures/       reference digits from an independent Python implementation
+tests/          end-to-end tests of the built binaries
+wasm/           demo page, worker, build script, smoke test
+wasm/src/       hand-rolled WASM FFI, no wasm-bindgen</pre>
+
+<h2>License</h2>
+<p>Machin's own code is MIT (<code>LICENSE</code>). The <code>rug</code> and
+<code>malachite</code> backends link LGPL-3.0 libraries — check terms before
+redistributing a linked build.</p>
+
+<p>Code: <a href="https://github.com/augustmoon/machin">github.com/augustmoon/machin</a></p>
+
+</div>
+</div>
+</body>
+</html>
