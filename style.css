@@ -19,7 +19,7 @@ pre {
 }
 
 a {
-	color: #7955A5;
+	color: #757575;
 }
 
 #header a, #nav a, #menu a {
@@ -32,12 +32,12 @@ a {
 
 #menu {
 	clear: both;
-	color: #5B407C;
+	color: #585858;
 	overflow: hidden;
-	background-color: #7955A5;
+	background-color: #757575;
 	padding: 0.7ex;
 	border-top: 1px solid #ccc;
-	border-bottom: 1px solid #5B407C;
+	border-bottom: 1px solid #585858;
 }
 
 #menu a {
@@ -46,7 +46,7 @@ a {
 }
 
 #menu a:hover {
-	background-color: #5B407C;
+	background-color: #585858;
 }
 
 #header {
@@ -58,7 +58,7 @@ a {
 }
 
 #headerLink {
-	color: #7955A5;
+	color: #757575;
 	margin-left: 5px;
 }
 
@@ -160,6 +160,6 @@ h2 {
 		border-color: #222;
 	}
 	a {
-		color: #A188C0;
+		color: #A5A5A5;
 	}
 }
